@@ -104,6 +104,54 @@ definition:
       - key: respiratory_rate
         type: double
         entity_mapping: respiratory_rate
+      - key: fall_alarm.alarm_id
+        type: string
+        entity_mapping: fall_alarm.alarm_id
+      - key: fall_alarm.alarm_status
+        type: string
+        entity_mapping: fall_alarm.alarm_status
+      - key: human_in_place.alarm_status
+        type: string
+        entity_mapping: human_in_place.alarm_status
+      - key: dwell_alarm.alarm_id
+        type: string
+        entity_mapping: dwell_alarm.alarm_id
+      - key: dwell_alarm.alarm_status
+        type: string
+        entity_mapping: dwell_alarm.alarm_status
+      - key: occupied.alarm_status
+        type: string
+        entity_mapping: occupied.alarm_status
+      - key: vacant.alarm_status
+        type: string
+        entity_mapping: vacant.alarm_status
+      - key: lying_alarm.alarm_id
+        type: string
+        entity_mapping: lying_alarm.alarm_id
+      - key: lying_alarm.alarm_status
+        type: string
+        entity_mapping: lying_alarm.alarm_status
+      - key: out_of_bed_alarm.alarm_id
+        type: string
+        entity_mapping: out_of_bed_alarm.alarm_id
+      - key: out_of_bed_alarm.alarm_status
+        type: string
+        entity_mapping: out_of_bed_alarm.alarm_status
+      - key: out_of_bed_alarm.region_id
+        type: string
+        entity_mapping: out_of_bed_alarm.region_id
+      - key: bradypnea.alarm_status
+        type: string
+        entity_mapping: bradypnea.alarm_status
+      - key: bradypnea.region_id
+        type: string
+        entity_mapping: bradypnea.region_id
+      - key: tachypnea.alarm_status
+        type: string
+        entity_mapping: tachypnea.alarm_status
+      - key: tachypnea.region_id
+        type: string
+        entity_mapping: tachypnea.region_id
       - key: report_interval
         type: long
         entity_mapping: report_interval
@@ -712,6 +760,140 @@ initial_entities:
     access_mod: R
     value_type: double
     identifier: respiratory_rate
+  - identifier: fall_alarm
+    name: Fall Alarm (Alarm ID)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Fall Alarm (Alarm ID)
+        value_type: string
+        attributes:
+          max_length: 64
+        identifier: alarm_id
+      - name: Fall Alarm (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+  - identifier: human_in_place
+    name: Human in Place (Alarm Status)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Human in Place (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+  - identifier: dwell_alarm
+    name: Dwell Alarm (Alarm ID)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Dwell Alarm (Alarm ID)
+        value_type: string
+        attributes:
+          max_length: 64
+        identifier: alarm_id
+      - name: Dwell Alarm (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+  - identifier: occupied
+    name: Occupied (Alarm Status)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Occupied (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+  - identifier: vacant
+    name: Vacant (Alarm Status)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Vacant (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+  - identifier: lying_alarm
+    name: Lying Alarm (Alarm ID)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Lying Alarm (Alarm ID)
+        value_type: string
+        attributes:
+          max_length: 64
+        identifier: alarm_id
+      - name: Lying Alarm (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+  - identifier: out_of_bed_alarm
+    name: Out of Bed Alarm (Alarm ID)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Out of Bed Alarm (Alarm ID)
+        value_type: string
+        attributes:
+          max_length: 64
+        identifier: alarm_id
+      - name: Out of Bed Alarm (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+      - name: Out of Bed Alarm (Region ID)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: region_id
+  - identifier: bradypnea
+    name: Bradypnea (Alarm Status)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Bradypnea (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+      - name: Bradypnea (Region ID)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: region_id
+  - identifier: tachypnea
+    name: Tachypnea (Alarm Status)
+    type: property
+    access_mod: R
+    value_type: object
+    children:
+      - name: Tachypnea (Alarm Status)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: alarm_status
+      - name: Tachypnea (Region ID)
+        value_type: string
+        attributes:
+          max_length: 32
+        identifier: region_id
   - name: Reboot
     type: service
     access_mod: W
@@ -1062,6 +1244,8 @@ initial_entities:
     type: property
     access_mod: RW
     value_type: string
+    attributes:
+      max_length: 16
     identifier: d2d_key
   - name: D2D Enable
     type: property
